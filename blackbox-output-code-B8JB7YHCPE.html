@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola de Surf Saquarema</title>
+    <style>
+        /* Reset básico para consistência */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #fff; /* Texto branco para contraste no fundo escuro */
+            background-color: #000; /* Fundo preto geral */
+        }
+        /* Ato 1: Início - Hero com fundo escuro e azuis */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'); /* Foto real de aula com crianças e instrutor no mar */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px 40px; /* Padding superior reduzido para centralizar melhor o texto */
+            margin-top: 50px; /* Margin-top adicionado para descer o texto um pouco mais */
+            background-color: transparent;
+            border-radius: 0;
+        }
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #00aaff; /* Azul vibrante para título */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .hero h2 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #00aaff; /* Azul para o nome da escola */
+        }
+        .hero .subtitle {
+            font-size: 1.5em;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #fff;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero .complement {
+            font-size: 1.3em;
+            font-weight: 500;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            color: #ddd;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: 2px solid #00aa00; /* Verde na borda para acento */
+        }
+        .cta-button:hover {
+            background-color: #0056b3;
+            border-color: #008800; /* Verde mais escuro no hover */
+        }
+        /* Ato 2: Meio - Seções com fundo escuro, títulos azuis e texto branco */
+        .section {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: #111; /* Fundo escuro sólido para seções */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            color: #fff; /* Texto branco */
+        }
+        .section.left-image, .section.right-image {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .section.left-image img, .section.right-image img {
+            width: 40%;
+            border-radius: 10px;
+        }
+        .section.full-text {
+            text-align: center;
+        }
+        .section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #00aaff; /* Títulos em azul */
+        }
+        .section p {
+            margin-bottom: 15px;
+            color: #ddd; /* Texto cinza claro para suavidade */
+        }
+        .caption {
+            font-size: 0.9em;
+            color: #aaa; /* Legendas em cinza */
+            font-style: italic;
+            margin-top: 10px;
+        }
+        /* Ato 3: Fim - Depoimentos e contato com fundo escuro e azuis */
+        .testimonials {
+            background-color: #111; /* Fundo escuro consistente */
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .testimonials h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #00aaff;
+        }
+        .testimonial {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            background-color: #222; /* Fundo um pouco mais claro para destaque */
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+        .contact {
+            background-color: #111;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .contact h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #00aaff;
+        }
+        .contact p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        footer {
+            background-color: #000; /* Fundo preto sólido */
+            color: #00aa00; /* Verde no texto do footer para acento */
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333; /* Borda sutil */
+        }
+        .social-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #00aaff; /* Azul para destaque */
+            margin-bottom: 15px;
+        }
+        .social-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            border: none; /* Sem borda para o Instagram */
+            margin: 10px;
+        }
+        .social-button:hover {
+            background-color: #0056b3;
+        }
+        .social-button.facebook {
+            background-color: #4267B2; /* Azul do Facebook */
+        }
+        .social-button.facebook:hover {
+            background-color: #365899; /* Azul mais escuro no hover */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ATO 1 – INÍCIO: Conquista conexão imediata e sensação de cuidado -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Bem-vindo à Praia</h1>
+            <h2>Escola de Surf Saquarema</h2>
+            <p class="subtitle">Aqui, vemos cada criança chegar. Tem quem chegue correndo, ansioso para o mar, e tem quem fique quieto na areia, observando tudo primeiro. Ninguém é apressado.</p>
+            <p class="complement">É assim que começamos, com tempo para cada um. Segurança vem de prestar atenção, não de regras.</p>
+            <!-- Foto adicional no Hero (praia ao amanhecer) -->
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Foto da praia ao amanhecer" style="width: 200px; margin: 20px auto; display: block; border-radius: 10px;">
+            <a href="#quem-somos" class="cta-button">Saiba Mais</a>
+        </div>
+    </section>
+
+    <!-- ATO 2 – MEIO: Convence com profundidade e detalhes -->
+    <section class="section left-image" id="quem-somos">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto histórica da fundação nos anos 90">
+        <!-- Foto adicional (comunidade local) -->
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Foto da comunidade local" style="width: 30%; margin-bottom: 20px; border-radius: 10px;">
+        <div>
+            <h2>Quem Somos</h2>
+            <p>A Escola de Surf Saquarema foi fundada em 1990 por um grupo de surfistas locais apaixonados pelo mar e pela comunidade. Ao longo dos anos, crescemos de forma natural, adaptando-nos às necessidades das famílias e dos alunos. Hoje, continuamos ativos, oferecendo aulas com o mesmo compromisso de sempre. Estamos enraizados em Saquarema, participando de eventos locais e apoiando a comunidade. Aqui, o foco é no cuidado constante e em grupos pequenos para atenção plena.</p>
+        </div>
+    </section>
+
+    <section class="section right-image" id="historia">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto histórica da fundação nos anos 90">
+        <div>
+            <h2>Nossa História</h2>
+            <p>No começo dos anos 1990, não tínhamos muito equipamento. Uma prancha para três crianças, e o mar às vezes vinha grande demais. Lembro de uma menina de 7 anos que chorou na primeira aula – não queria soltar a mão do pai. O instrutor ficou ali, segurando a prancha por minutos, conversando baixinho até ela sorrir. Não foi fácil, mas decidimos nunca apressar ninguém. Décadas depois, ainda vemos famílias voltando, trazendo os filhos que cresceram aqui. Saquarema é nossa casa, e a escola é parte dela – com imperfeições e tudo.</p>
+            <div class="caption">Fundação nos anos 90: prancha compartilhada, mar imprevisível, mas sempre com paciência.</div>
+        </div>
+    </section>
+
+    <section class="section left-image" id="metodologia">
+        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto de aula mostrando metodologia na areia e água">
+        <div>
+            <h2>Metodologia e Segurança</h2>
+            <p>Tem criança que entra correndo, ansiosa para pegar onda. Tem criança que fica sentada na areia, desenhando com o dedo na areia molhada. A aula começa ali, não na água. Conversamos primeiro: "O que você já viu no mar? O que te dá medo?" Só depois, com o colete ajustado e o instrutor ao lado, vamos devagar. Se alguém para no meio, paramos todos. Grupos pequenos para que ninguém se perca na multidão. É assim que ensinamos – observando, não impondo.</p>
+            <div class="caption">Aula na areia: conversa inicial, ritmo respeitado, antes de qualquer onda.</div>
+        </div>
+    </section>
+
+    <section class="section full-text" id="instrutores">
+        <h2>Nossos Instrutores</h2>
+        <p>João, quando vê uma criança chorando, senta ao lado e conta histórias do mar até o sorriso voltar. Maria, se o vento muda e as ondas ficam maiores, para tudo e explica: "Hoje a gente observa só." Eles não falam de experiência – mostram com ações. Quando alguém não quer entrar, eles esperam. Quando dá certo, celebram baixinho. São pessoas que reagem ao momento, não seguem um script.</p>
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto dos instrutores com alunos">
+        <div class="caption">João e Maria em ação: paciência com o choro, adaptação ao mar.</div>
+    </section>
+
+    <section class="section right-image" id="aulas">
+        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto de aula mostrando metodologia na areia e água">
+        <div>
+            <h2>Aulas e Atividades</h2>
+            <p>Oferecemos aulas para crianças a partir de 6 anos, com grupos pequenos para maior atenção e segurança. Para iniciantes, começamos com o básico na areia antes de ir à água. As aulas incluem acompanhamento constante, do aquecimento à prática, focando em diversão e aprendizado seguro. Repetimos sempre: nenhum aluno fica sozinho no mar.</p>
+        </div>
+    </section>
+
+    <section class="section left-image" id="estrutura">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Foto da estrutura na praia de Itaúna">
+        <!-- Foto adicional (ponto de encontro) -->
+        <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Foto do ponto de encontro na praia" style="width: 30%; margin-bottom: 20px; border-radius: 10px;">
+        <div>
+            <h2>Estrutura e Local</h2>
+            <p>Na Praia de Itaúna, a prancha já fica separada antes da aula, limpa e pronta. Nada é escolhido com pressa – verificamos o tamanho, ajustamos o colete devagar. O ponto de encontro é simples: uma toalha na areia, onde nos reunimos para o aquecimento. Equipamentos não são só itens; são preparados com cuidado, para que tudo flua sem interrupções. É assim que criamos rotina – com atenção aos detalhes.</p>
+            <div class="caption">Preparação na praia: pranchas separadas, coletes ajustados sem pressa.</div>
+        </div>
+    </section>
+
+    <!-- ATO 3 – FIM: Confirmação e tranquilidade -->
+    <section class="testimonials">
+        <h2>O que Pais e Alunos Dizem</h2>
+        <div class="testimonial">
+            <!-- Foto de Ana e Pedro -->
+            <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Foto de Ana e Pedro" style="width: 150px; height: auto; margin: 10px; border-radius: 10px; float: left;">
+            <p>"Minha filha de 6 anos chorou na primeira aula, com medo da água. O instrutor sentou com ela na areia por meia hora, contando histórias. Agora, aos 8, ela entra sozinha, mas lembro do dia em que o mar ficou agitado e pararam a aula inteira. Dois anos aqui, e vejo como ela aprendeu com paciência." – Ana, mãe de Pedro.</p>
+        </div>
+        <div class="testimonial">
+            <!-- Foto de Carlos e Sofia -->
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Foto de Carlos e Sofia" style="width: 150px; height: auto; margin: 10px; border-radius: 10px; float: left;">
+            <p>"Meu filho de 9 anos começou tímido, não queria soltar minha mão. Eles esperaram até ele estar pronto, adaptando tudo. Hoje, ele surfa com confiança, mas lembro do dia em que o mar ficou agitado e pararam a aula inteira. Detalhes assim geram confiança." – Carlos, pai de Sofia.</p>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2>Entre em Contato</h2>
+        <p>Você pode vir, conversar e conhecer. Sem compromisso. Estamos aqui para tirar dúvidas ou agendar uma visita.</p>
+        <p>Ligue: (21) 99999-9999 | E-mail: contato@escoladesurfsquarema.com</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Escola de Surf Saquarema. Todos os direitos reservados
